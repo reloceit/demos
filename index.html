@@ -95,7 +95,10 @@ function initTg(){w=window.Telegram&&window.Telegram.WebApp;if(!w)return;try{w.r
 if(tgOn){try{sessionStorage.setItem('tgHub','1')}catch(e){}const s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js';s.onload=initTg;document.head.appendChild(s)}
 try{sessionStorage.setItem('fromHub','1')}catch(e){}
 const toast=t=>{const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),2600)};
-document.getElementById('talk').addEventListener('click',()=>{if(w&&w.close){try{w.HapticFeedback&&w.HapticFeedback.impactOccurred('medium')}catch(e){}toast('Напишите нам в этот чат, ответим сегодня');setTimeout(()=>w.close(),1400)}else toast('Напишите нам в Telegram, ответим сегодня')});
+const CHAT='https://t.me/starscry2?text='+encodeURIComponent('Здравствуйте! Посмотрел демо, хочу обсудить приложение для своего бизнеса');
+document.getElementById('talk').addEventListener('click',()=>{try{w&&w.HapticFeedback&&w.HapticFeedback.impactOccurred('medium')}catch(e){}
+ if(w&&w.openTelegramLink){try{w.openTelegramLink(CHAT);return}catch(e){}}
+ window.open(CHAT,'_blank','noopener')});
 }
 </script>
 </body>
